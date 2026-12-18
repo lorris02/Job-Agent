@@ -2,6 +2,7 @@
 
 import re
 
+from job_agent.filters.location import is_region_locked
 from job_agent.models import JobPosting
 
 MAX_YEARS = 2
@@ -39,6 +40,8 @@ def drop_reason(posting: JobPosting, max_years: int = MAX_YEARS) -> str | None:
     """Return the name of the first rule that drops the posting, or None to keep it."""
     if SENIOR_TITLE.search(posting.title):
         return "seniority"
+    if is_region_locked(posting):
+        return "location"
     text = f"{posting.title}\n{posting.description}"
     if FRENCH_REQUIRED.search(text):
         return "french"
