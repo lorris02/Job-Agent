@@ -34,7 +34,7 @@ def test_fetch_maps_jobs_to_postings() -> None:
 
     assert len(postings) == len(fixture["data"]["jobs"])
     assert postings[0].source == "jsearch"
-    assert postings[0].source_id == first["job_id"]
+    assert postings[0].source_id == first["job_uid"]
     assert postings[0].title == first["job_title"]
     assert postings[0].company == first["employer_name"]
     assert postings[0].remote == first["job_is_remote"]

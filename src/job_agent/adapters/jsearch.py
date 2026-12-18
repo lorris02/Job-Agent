@@ -54,7 +54,7 @@ class JSearchSource:
         posted = job.get("job_posted_at_datetime_utc")
         return JobPosting(
             source=self.name,
-            source_id=job["job_id"],
+            source_id=job["job_uid"],
             title=job["job_title"],
             company=job.get("employer_name") or "Unknown",
             location=job.get("job_location"),
