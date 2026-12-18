@@ -73,3 +73,23 @@ def test_is_seen_after_save(session: Session) -> None:
     assert not is_seen(session, posting)
     save_new(session, [posting])
     assert is_seen(session, posting)
+
+
+def test_dropped_posting_saved_with_rule(session: Session) -> None:
+    """A posting that fails a filter is saved as dropped with its rule."""
+    posting = make_posting().model_copy(update={"title": "Senior Developer"})
+    save_new(session, [posting])
+    job = session.scalars(select(Job)).one()
+    assert job.filter_status == "dropped"
+    assert job.drop_rule == "seniority"
+
+
+def test_kept_posting_has_no_rule(session: Session) -> None:
+    """A posting that passes every filter is saved as kept."""
+    posting = make_posting().model_copy(
+        update={"title": "Junior Developer", "description": "Python and SQL."}
+    )
+    save_new(session, [posting])
+    job = session.scalars(select(Job)).one()
+    assert job.filter_status == "kept"
+    assert job.drop_rule is None

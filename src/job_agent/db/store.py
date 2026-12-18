@@ -4,6 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from job_agent.db.tables import Job, Listing
+from job_agent.filters.rules import drop_reason
 from job_agent.models import JobPosting
 
 
@@ -25,6 +26,7 @@ def save_new(session: Session, postings: list[JobPosting]) -> int:
         if key in batch_keys or is_seen(session, posting):
             continue
         batch_keys.add(key)
+        reason = drop_reason(posting)
         job = Job(
             title=posting.title,
             company=posting.company,
@@ -32,6 +34,8 @@ def save_new(session: Session, postings: list[JobPosting]) -> int:
             remote=posting.remote,
             description=posting.description,
             posted_at=posting.posted_at,
+            filter_status="dropped" if reason else "kept",
+            drop_rule=reason,
         )
         job.listings.append(
             Listing(source=posting.source, source_id=posting.source_id, url=str(posting.url))
