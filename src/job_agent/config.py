@@ -8,3 +8,5 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     jsearch_api_key: SecretStr
+    adzuna_app_id: str
+    adzuna_app_key: SecretStr

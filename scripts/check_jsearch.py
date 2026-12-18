@@ -4,10 +4,10 @@ from job_agent.config import Settings
 
 JSEARCH_URL = "https://jsearch.p.rapidapi.com/search-v2"
 QUERIES = (
-    "junior software developer",
-    "junior software engineer",
-    "junior data analyst",
-    "junior AI engineer",
+    "software developer",
+    "software engineer",
+    "data analyst",
+    "AI engineer",
 )
 
 
