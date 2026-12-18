@@ -25,6 +25,8 @@ class Job(Base):
     first_seen_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+    filter_status: Mapped[str] = mapped_column(String(20), server_default="kept")
+    drop_rule: Mapped[str | None] = mapped_column(String(30))
 
     listings: Mapped[list["Listing"]] = relationship(back_populates="job")
 
