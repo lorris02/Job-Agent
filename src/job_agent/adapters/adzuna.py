@@ -3,6 +3,7 @@ from typing import Any
 
 import httpx
 
+from job_agent.http_client import get_with_retry, make_client
 from job_agent.models import JobPosting
 
 ADZUNA_URL = "https://api.adzuna.com/v1/api/jobs/ca/search/{page}"
@@ -38,7 +39,7 @@ class AdzunaSource:
         self._where = where
         self._max_days_old = max_days_old
         self._max_pages = max_pages
-        self._client = client or httpx.Client(timeout=30.0)
+        self._client = client or make_client()
 
     def fetch(self, query: str) -> list[JobPosting]:
         """Return postings for one query, reading pages until they run out or hit max_pages."""
@@ -51,18 +52,16 @@ class AdzunaSource:
         return postings
 
     def _get_page(self, query: str, page: int) -> list[dict[str, Any]]:
-        response = self._client.get(
-            ADZUNA_URL.format(page=page),
-            params={
-                "app_id": self._app_id,
-                "app_key": self._app_key,
-                "what": query,
-                "where": self._where,
-                "max_days_old": self._max_days_old,
-                "results_per_page": RESULTS_PER_PAGE,
-            },
-        )
-        response.raise_for_status()
+        url = ADZUNA_URL.format(page=page)
+        params: dict[str, str | int] = {
+            "app_id": self._app_id,
+            "app_key": self._app_key,
+            "what": query,
+            "where": self._where,
+            "max_days_old": self._max_days_old,
+            "results_per_page": RESULTS_PER_PAGE,
+        }
+        response = get_with_retry(self._client, url, params=params)
         results: list[dict[str, Any]] = response.json()["results"]
         return results
 

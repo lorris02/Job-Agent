@@ -3,6 +3,7 @@ from typing import Any
 
 import httpx
 
+from job_agent.http_client import get_with_retry, make_client
 from job_agent.models import JobPosting
 
 JSEARCH_URL = "https://jsearch.p.rapidapi.com/search-v2"
@@ -32,11 +33,12 @@ class JSearchSource:
         self._api_key = api_key
         self._location = location
         self._date_posted = date_posted
-        self._client = client or httpx.Client(timeout=30.0)
+        self._client = client or make_client()
 
     def fetch(self, query: str) -> list[JobPosting]:
         """Return one page of postings for a query, to stay inside the free plan's limit."""
-        response = self._client.get(
+        response = get_with_retry(
+            self._client,
             JSEARCH_URL,
             params={
                 "query": f"{query} in {self._location}",
@@ -45,7 +47,6 @@ class JSearchSource:
             },
             headers={"X-RapidAPI-Key": self._api_key, "X-RapidAPI-Host": JSEARCH_HOST},
         )
-        response.raise_for_status()
         jobs: list[dict[str, Any]] = response.json()["data"]["jobs"]
         return [self._to_posting(job) for job in jobs]
 
