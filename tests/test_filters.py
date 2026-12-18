@@ -24,7 +24,15 @@ def make_posting(title: str = "Junior Developer", description: str = "") -> JobP
 
 @pytest.mark.parametrize(
     "title",
-    ["Senior Developer", "Sr. Software Engineer", "Team Lead, Data", "Staff Engineer"],
+    [
+        "Senior Developer",
+        "Sr. Software Engineer",
+        "Team Lead, Data",
+        "Staff Engineer",
+        "Distinguished Developer",
+        "Java Developer - Assistant Vice President",
+        "Software Development Engineer II",
+    ],
 )
 def test_senior_titles_dropped(title: str) -> None:
     """Titles with a seniority word are dropped."""
@@ -32,7 +40,8 @@ def test_senior_titles_dropped(title: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "title", ["Junior Developer", "Staffing Coordinator", "Software Developer"]
+    "title",
+    ["Junior Developer", "Staffing Coordinator", "Software Developer", "Analyst, IT Solutions 1"],
 )
 def test_other_titles_kept(title: str) -> None:
     """Titles without a seniority word are kept."""

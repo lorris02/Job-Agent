@@ -8,7 +8,9 @@ from job_agent.models import JobPosting
 MAX_YEARS = 2
 
 SENIOR_TITLE = re.compile(
-    r"\b(senior|sr|lead|staff|principal|manager|director|architect)\b",
+    r"\b(senior|sr|lead|staff|principal|manager|director|architect"
+    r"|distinguished|head|vp|avp|vice\s+president)\b"
+    r"|\b(ii|iii|iv)\b",
     re.IGNORECASE,
 )
 FRENCH_REQUIRED = re.compile(
