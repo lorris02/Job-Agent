@@ -1,0 +1,101 @@
+{
+  "results": [
+    {
+      "salary_is_predicted": "0",
+      "category": {
+        "tag": "it-jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs"
+      },
+      "created": "2026-12-12T11:45:57Z",
+      "longitude": -75.697758,
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "company": {
+        "display_name": "Prolim Global",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "location": {
+        "area": [
+          "Canada",
+          "Ontario",
+          "Ottawa region",
+          "Ottawa"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "display_name": "Ottawa, Ottawa region"
+      },
+      "description": "Job Description Job Description Software Developer \u2013 Thales | Indeed Job Description Location: Ottawa, Ontario Work Arrangement: Hybrid \u2013 3 days onsite per week Experience: 5 years relevant experience Work Authorization: Canadian Citizens & Permanent Residents only Job Summary We are seeking an experienced Software Developer to join the Thales team in Ottawa, Ontario. The ideal candidate will have strong hands-on experience in Python, C, and C++ , along with Java-based software development, mic\u2026",
+      "redirect_url": "https://www.adzuna.ca/details/6001437795?utm_medium=api&utm_source=a5cab9ab",
+      "contract_type": "permanent",
+      "adref": "test-adref",
+      "latitude": 45.394161,
+      "title": "Software Developer",
+      "id": "6001437795"
+    },
+    {
+      "title": "Software Developer",
+      "id": "5999366567",
+      "adref": "test-adref",
+      "redirect_url": "https://www.adzuna.ca/details/5999366567?utm_medium=api&utm_source=a5cab9ab",
+      "description": "McKesson is an impact-driven, Fortune 10 company that touches virtually every aspect of healthcare. We are known for delivering insights, products, and services that make quality care more accessible and affordable. Here, we focus on the health, happiness, and well-being of you and those we serve \u2013 we care. What you do at McKesson matters. We foster a culture where you can grow, make an impact, and are empowered to bring new ideas. Together, we thrive as we shape the future of health for patien\u2026",
+      "salary_min": 81500,
+      "location": {
+        "display_name": "Mississauga, Peel region",
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "Canada",
+          "Ontario",
+          "Peel region",
+          "Mississauga"
+        ]
+      },
+      "contract_time": "full_time",
+      "company": {
+        "display_name": "McKesson",
+        "__CLASS__": "Adzuna::API::Response::Company"
+      },
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "salary_max": 108600,
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs",
+        "label": "IT Jobs"
+      },
+      "salary_is_predicted": "0",
+      "created": "2026-12-11T05:33:51Z"
+    },
+    {
+      "redirect_url": "https://www.adzuna.ca/details/6002292472?utm_medium=api&utm_source=a5cab9ab",
+      "description": "Job Requisition ID  26WD102556 Position Overview Are you excited by solving technical challenges that come with building a scalable, highly available platform in a microservices environment used by millions of users worldwide? Come join us at Autodesk! Autodesk's Platform Services and Emerging Technologies group is seeking a talented Software Developer to join our team of diverse, smart, and driven engineers who are responsible for building the Admin Access and Insights platform. Our platform i\u2026",
+      "location": {
+        "display_name": "Toronto, Ontario",
+        "area": [
+          "Canada",
+          "Ontario",
+          "Toronto"
+        ],
+        "__CLASS__": "Adzuna::API::Response::Location"
+      },
+      "id": "6002292472",
+      "title": "Software Developer",
+      "adref": "test-adref",
+      "latitude": 43.706102,
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "created": "2026-12-13T04:47:37Z",
+      "longitude": -79.402726,
+      "category": {
+        "label": "IT Jobs",
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "tag": "it-jobs"
+      },
+      "salary_is_predicted": "0",
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Autodesk"
+      }
+    }
+  ],
+  "count": 574,
+  "mean": 110174.98,
+  "__CLASS__": "Adzuna::API::Response::JobSearchResults"
+}
