@@ -11,12 +11,14 @@ from job_agent.db.tables import Job, Listing
 from job_agent.models import JobPosting
 
 
-def make_posting(source_id: str = "1", source: str = "adzuna") -> JobPosting:
+def make_posting(
+    source_id: str = "1", source: str = "adzuna", title: str = "Junior Developer"
+) -> JobPosting:
     """Build a posting with fixed test values."""
     return JobPosting(
         source=source,
         source_id=source_id,
-        title="Junior Developer",
+        title=title,
         company="Acme",
         location="Toronto, ON",
         remote=False,
@@ -33,7 +35,7 @@ def count(session: Session, table: type[Job] | type[Listing]) -> int:
 
 def test_saves_new_postings(session: Session) -> None:
     """Each new posting becomes one job and one listing."""
-    saved = save_new(session, [make_posting("1"), make_posting("2")])
+    saved = save_new(session, [make_posting("1"), make_posting("2", title="Data Analyst")])
 
     assert saved == 2
     assert count(session, Job) == 2
@@ -42,7 +44,7 @@ def test_saves_new_postings(session: Session) -> None:
 
 def test_second_save_skips_seen(session: Session) -> None:
     """Saving the same postings again stores nothing new."""
-    save_new(session, [make_posting("1"), make_posting("2")])
+    save_new(session, [make_posting("1"), make_posting("2", title="Data Analyst")])
 
     saved = save_new(session, [make_posting("1"), make_posting("2")])
 
@@ -63,7 +65,8 @@ def test_same_id_on_different_sources_both_saved(session: Session) -> None:
         session, [make_posting("1", source="adzuna"), make_posting("1", source="jsearch")]
     )
 
-    assert saved == 2
+    assert saved == 1
+    assert count(session, Listing) == 2
 
 
 def test_is_seen_after_save(session: Session) -> None:
@@ -93,3 +96,31 @@ def test_kept_posting_has_no_rule(session: Session) -> None:
     job = session.scalars(select(Job)).one()
     assert job.filter_status == "kept"
     assert job.drop_rule is None
+
+
+def test_duplicate_from_other_source_joins_job(session: Session) -> None:
+    """Saves the same job from two sources as one job with two listings."""
+    first = make_posting()
+    second = make_posting().model_copy(update={"source": "jsearch", "source_id": "j-1"})
+
+    assert save_new(session, [first, second]) == 1
+    job = session.scalars(select(Job)).one()
+    assert len(job.listings) == 2
+
+
+def test_duplicate_in_later_run_joins_job(session: Session) -> None:
+    """Attaches a duplicate from a later fetch to the saved job."""
+    save_new(session, [make_posting()])
+    later = make_posting().model_copy(update={"source": "jsearch", "source_id": "j-1"})
+
+    assert save_new(session, [later]) == 0
+    job = session.scalars(select(Job)).one()
+    assert len(job.listings) == 2
+
+
+def test_different_jobs_saved_apart(session: Session) -> None:
+    """Keeps two different jobs as two jobs."""
+    first = make_posting()
+    second = make_posting().model_copy(update={"source_id": "other-1", "title": "Data Analyst"})
+
+    assert save_new(session, [first, second]) == 2
