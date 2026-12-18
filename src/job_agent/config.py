@@ -10,3 +10,4 @@ class Settings(BaseSettings):
     jsearch_api_key: SecretStr
     adzuna_app_id: str
     adzuna_app_key: SecretStr
+    database_url: SecretStr
