@@ -26,3 +26,4 @@ class FitScore(BaseModel):
     summary: str = Field(max_length=500)
     matched_skills: list[str]
     missing_skills: list[str]
+    enough_detail: bool

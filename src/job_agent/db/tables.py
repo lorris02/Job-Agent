@@ -58,6 +58,7 @@ class Score(Base):
     job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id"), unique=True)
     score: Mapped[int]
     summary: Mapped[str] = mapped_column(Text)
+    enough_detail: Mapped[bool]
     matched_skills: Mapped[list[str]] = mapped_column(JSONB)
     missing_skills: Mapped[list[str]] = mapped_column(JSONB)
     model: Mapped[str] = mapped_column(String(50))
