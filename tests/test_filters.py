@@ -41,7 +41,12 @@ def test_senior_titles_dropped(title: str) -> None:
 
 @pytest.mark.parametrize(
     "title",
-    ["Junior Developer", "Staffing Coordinator", "Software Developer", "Analyst, IT Solutions 1"],
+    [
+        "Junior Developer",
+        "Staffing Systems Developer",
+        "Software Developer",
+        "Analyst, IT Solutions 1",
+    ],
 )
 def test_other_titles_kept(title: str) -> None:
     """Titles without a seniority word are kept."""
@@ -154,3 +159,25 @@ def test_off_target_titles_dropped(title: str) -> None:
 def test_near_miss_titles_kept(title: str) -> None:
     """Titles that only look close to off-target ones are kept."""
     assert drop_reason(make_posting(title=title)) is None
+
+
+@pytest.mark.parametrize(
+    "title",
+    ["Développeur(se) Logiciel Android", "Stagiaire en ingénierie (été 2027)"],
+)
+def test_french_titles_dropped(title: str) -> None:
+    """French-language titles are dropped as French-required."""
+    assert drop_reason(make_posting(title=title)) == "french"
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Customer Experience Associate",
+        "Account Development Representative",
+        "Licensing Specialist I",
+    ],
+)
+def test_non_tech_titles_dropped(title: str) -> None:
+    """Titles that name no tech role are dropped."""
+    assert drop_reason(make_posting(title=title)) == "not_tech"

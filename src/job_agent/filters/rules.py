@@ -9,7 +9,7 @@ MAX_YEARS = 2
 
 SENIOR_TITLE = re.compile(
     r"\b(senior|sr|lead|staff|principal|manager|director|architect"
-    r"|distinguished|head|vp|avp|vice\s+president)\b"
+    r"|distinguished|head|vp|avp|vice\s+president|intermediate)\b"
     r"|\b(ii|iii|iv)\b",
     re.IGNORECASE,
 )
@@ -18,10 +18,21 @@ OFF_TARGET_TITLE = re.compile(
     r"|cpq|operations\s+assistant|sales|account\s+executive|customer\s+service)\b",
     re.IGNORECASE,
 )
+TECH_TITLE = re.compile(
+    r"\b(developer|software|engineer\w*|programm\w*|data|analyst|qa|quality|test\w*"
+    r"|support|it|ai|ml|machine\s+learning|devops|cloud|web|android|ios|systems"
+    r"|backend|frontend|full[\s-]?stack)\b",
+    re.IGNORECASE,
+)
 FRENCH_REQUIRED = re.compile(
     r"\bfrench\s+(is\s+)?(required|mandatory|essential)\b"
     r"|\bbilingue\b"
     r"|\bbilingual\b(?!\W+(is\s+)?(an?\s+)?(asset|plus|preferred))",
+    re.IGNORECASE,
+)
+FRENCH_TITLE = re.compile(
+    r"\b(d[ée]veloppeu\w*|ing[ée]nieu\w*|stagiaire|gestionnaire|coordonna\w*"
+    r"|partenaire|analyste|conseill\w*|sp[ée]cialiste|technicien\w*)",
     re.IGNORECASE,
 )
 YEARS_EXPERIENCE = re.compile(
@@ -32,6 +43,8 @@ ENROLLMENT = re.compile(
     r"\bcurrently\s+enrolled\b"
     r"|\breturning\s+to\s+(school|studies)\b"
     r"|\bmust\s+be\s+(a\s+)?(current\s+|full-time\s+)?student\b"
+    r"|\bpursuing\s+(a|an|your)\s+(\w+\s+){0,3}degree\b"
+    r"|\b(graduating\s+(in|by|between|before)|expected\s+graduation)\b"
     r"|\bco-?op\s+(student|program|placement|term)\b",
     re.IGNORECASE,
 )
@@ -52,11 +65,13 @@ def drop_reason(posting: JobPosting, max_years: int = MAX_YEARS) -> str | None:
     if is_region_locked(posting):
         return "location"
     text = f"{posting.title}\n{posting.description}"
-    if FRENCH_REQUIRED.search(text):
+    if FRENCH_REQUIRED.search(text) or FRENCH_TITLE.search(posting.title):
         return "french"
     years = min_years(text)
     if years is not None and years > max_years:
         return "experience"
     if ENROLLMENT.search(text):
         return "enrollment"
+    if not TECH_TITLE.search(posting.title):
+        return "not_tech"
     return None
