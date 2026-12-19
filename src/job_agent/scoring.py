@@ -29,6 +29,20 @@ Score from 0 to 100. 70 or more means a strong fit worth applying to,
 
 Judge the skills, tools and experience level the posting asks for against
 what the resume actually shows. Don't reward keyword overlap alone.
+Calibrate for an entry-level candidate. Required skills matter most, and
+preferred or nice-to-have skills should only nudge the score. A new grad,
+early career or junior software role where the candidate has the core
+languages and the level fits should score 75 to 85, even if some tools
+are missing. Score under 45 only when the role needs specialist skills or
+experience the candidate clearly lacks.
+When the posting is too short to judge, score from the title and level:
+a junior, entry-level or general developer title with no seniority ask
+should score 70 to 80.
+Internships aimed at current students should score under 45.
+Forward deployed, solutions and sales engineering roles are client-facing
+and should score under 45 for now. IT support and technical support roles
+are a possible fit and should score 45 to 69. General customer service or
+product support without technical troubleshooting should score under 45.
 matched_skills are skills the posting asks for that the resume shows.
 missing_skills are skills the posting asks for that the resume doesn't show.
 Keep the summary to one or two plain sentences.

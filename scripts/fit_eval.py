@@ -3,6 +3,7 @@
 import csv
 from decimal import Decimal
 from pathlib import Path
+from statistics import median
 
 import anthropic
 from sqlalchemy import select
@@ -14,6 +15,7 @@ from job_agent.scoring import score_job
 
 CASES_PATH = Path("evals/fit_cases.csv")
 RESUME_PATH = Path("data/resume.md")
+RUNS = 3
 
 
 def band(score: int) -> str:
@@ -43,13 +45,17 @@ def main() -> None:
             if job is None:
                 print(f"missing: {case['company']} | {case['title']}")
                 continue
-            fit, cost = score_job(client, resume, job)
-            total += cost
-            got = band(fit.score)
+            scores = []
+            for _ in range(RUNS):
+                fit, cost = score_job(client, resume, job)
+                total += cost
+                scores.append(fit.score)
+            score = int(median(scores))
+            got = band(score)
             if got == case["expected"]:
                 agree += 1
             else:
-                print(f"{fit.score:>3} {got:<6} want {case['expected']:<6} {case['title']}")
+                print(f"{score:>3} {got:<6} want {case['expected']:<6} {scores} {case['title']}")
     print(f"\nagree {agree}/{len(cases)} ({agree / len(cases):.0%}), cost ${total:.4f}")
 
 
