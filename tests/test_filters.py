@@ -133,3 +133,24 @@ def test_enrollment_dropped(description: str) -> None:
 def test_recent_grads_kept(description: str) -> None:
     """Roles open to recent grads are kept."""
     assert drop_reason(make_posting(description=description)) is None
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Tech Recruitment Specialist",
+        "Product Owner",
+        "CPQ Specialist (Infor)",
+        "Junior Operations Assistant",
+        "Sales Development Representative",
+    ],
+)
+def test_off_target_titles_dropped(title: str) -> None:
+    """Non-dev roles are dropped by title."""
+    assert drop_reason(make_posting(title=title)) == "off_target"
+
+
+@pytest.mark.parametrize("title", ["Salesforce Developer", "Junior Data Analyst", "QA Analyst"])
+def test_near_miss_titles_kept(title: str) -> None:
+    """Titles that only look close to off-target ones are kept."""
+    assert drop_reason(make_posting(title=title)) is None

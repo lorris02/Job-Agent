@@ -13,6 +13,11 @@ SENIOR_TITLE = re.compile(
     r"|\b(ii|iii|iv)\b",
     re.IGNORECASE,
 )
+OFF_TARGET_TITLE = re.compile(
+    r"\b(recruit\w*|talent\s+acquisition|product\s+owner|scrum\s+master"
+    r"|cpq|operations\s+assistant|sales|account\s+executive|customer\s+service)\b",
+    re.IGNORECASE,
+)
 FRENCH_REQUIRED = re.compile(
     r"\bfrench\s+(is\s+)?(required|mandatory|essential)\b"
     r"|\bbilingue\b"
@@ -42,6 +47,8 @@ def drop_reason(posting: JobPosting, max_years: int = MAX_YEARS) -> str | None:
     """Return the name of the first rule that drops the posting, or None to keep it."""
     if SENIOR_TITLE.search(posting.title):
         return "seniority"
+    if OFF_TARGET_TITLE.search(posting.title):
+        return "off_target"
     if is_region_locked(posting):
         return "location"
     text = f"{posting.title}\n{posting.description}"
