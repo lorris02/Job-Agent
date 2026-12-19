@@ -35,6 +35,12 @@ early career or junior software role where the candidate has the core
 languages and the level fits should score 75 to 85, even if some tools
 are missing. Score under 45 only when the role needs specialist skills or
 experience the candidate clearly lacks.
+When a posting lists languages or tools as examples or alternatives
+("such as", "one of", "or similar", "e.g."), the candidate meets it if
+they know any comparable language or tool; don't list the others as
+missing. Don't list practices that juniors learn on the job, like code
+review, working in large codebases, or working with product and design
+partners, as missing skills.
 When the posting is too short to judge, score from the title and level:
 a junior, entry-level or general developer title with no seniority ask
 should score 70 to 80.

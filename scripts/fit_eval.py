@@ -56,6 +56,7 @@ def main() -> None:
                 agree += 1
             else:
                 print(f"{score:>3} {got:<6} want {case['expected']:<6} {scores} {case['title']}")
+                print(f"    missing: {', '.join(fit.missing_skills)}")
     print(f"\nagree {agree}/{len(cases)} ({agree / len(cases):.0%}), cost ${total:.4f}")
 
 
