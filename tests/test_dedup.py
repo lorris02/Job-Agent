@@ -27,6 +27,18 @@ MATCHES: list[tuple[Row, Row]] = [
         ("Acme", "Software Engineer", None),
         ("Acme", "Software Engineer", "Toronto, ON"),
     ),
+    (
+        ("Royal Bank of Canada", "Junior Software Developer", "Toronto, ON"),
+        ("RBC", "Junior Software Developer", "Toronto, ON"),
+    ),
+    (
+        ("TD Bank", "Software Engineer I", "Toronto, ON"),
+        ("TD", "Software Engineer 1", "Toronto, ON"),
+    ),
+    (
+        ("KOHO", "Data Analyst - Remote", "Remote, Canada"),
+        ("KOHO", "Data Analyst", "Canada (Remote)"),
+    ),
 ]
 
 NON_MATCHES: list[tuple[Row, Row]] = [
