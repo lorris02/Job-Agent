@@ -1,17 +1,24 @@
 """Score every unscored kept job, then print all scores high to low."""
 
+import argparse
 import logging
 from pathlib import Path
 
 import anthropic
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 from job_agent.config import Settings
 from job_agent.db.engine import make_engine, make_session_factory
 from job_agent.db.tables import Job, Score
-from job_agent.scoring import score_unscored, spent_today
+from job_agent.scoring import DAILY_CAP, score_unscored, spent_today
 
 RESUME_PATH = Path("data/resume.md")
+
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "--rescore", action="store_true", help="clear kept jobs' scores and score them again"
+)
+args = parser.parse_args()
 
 
 def main() -> None:
@@ -23,7 +30,16 @@ def main() -> None:
 
     session_factory = make_session_factory(make_engine(settings))
     with session_factory.begin() as session:
-        scored = score_unscored(session, client, resume)
+        cap = DAILY_CAP
+        if args.rescore:
+            cap -= spent_today(session)
+            kept_ids = select(Job.id).where(Job.filter_status == "kept")
+            session.execute(
+                delete(Score)
+                .where(Score.job_id.in_(kept_ids))
+                .execution_options(synchronize_session=False)
+            )
+        scored = score_unscored(session, client, resume, cap)
         print(f"scored {scored} jobs, spent ${spent_today(session):.4f} today\n")
 
         rows = session.execute(
