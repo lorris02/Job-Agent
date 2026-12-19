@@ -29,6 +29,7 @@ def main() -> None:
         rows = session.execute(
             select(Score.score, Score.enough_detail, Job.title, Job.company)
             .join(Job, Job.id == Score.job_id)
+            .where(Job.filter_status == "kept")
             .order_by(Score.score.desc())
         ).all()
         for score, enough_detail, title, company in rows:

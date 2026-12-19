@@ -2,6 +2,7 @@
 
 from job_agent.adapters.adzuna import AdzunaSource
 from job_agent.adapters.base import JobSource
+from job_agent.adapters.greenhouse import GreenhouseSource
 from job_agent.adapters.jsearch import JSearchSource
 from job_agent.config import Settings
 from job_agent.db.engine import make_engine, make_session_factory
@@ -20,6 +21,7 @@ def main() -> None:
             max_pages=1,
         ),
         JSearchSource(settings.jsearch_api_key.get_secret_value()),
+        GreenhouseSource(),
     ]
     session_factory = make_session_factory(make_engine(settings))
     for source in sources:

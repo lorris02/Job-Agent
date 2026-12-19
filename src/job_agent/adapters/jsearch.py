@@ -37,14 +37,17 @@ class JSearchSource:
 
     def fetch(self, query: str) -> list[JobPosting]:
         """Return one page of postings for a query, to stay inside the free plan's limit."""
+        return self._search(f"{query} in {self._location}", self._date_posted)
+
+    def lookup(self, title: str, company: str) -> list[JobPosting]:
+        """Search for one known job by its title and company, from the last month."""
+        return self._search(f"{title} {company}", "month")
+
+    def _search(self, query: str, date_posted: str) -> list[JobPosting]:
         response = get_with_retry(
             self._client,
             JSEARCH_URL,
-            params={
-                "query": f"{query} in {self._location}",
-                "country": "ca",
-                "date_posted": self._date_posted,
-            },
+            params={"query": query, "country": "ca", "date_posted": date_posted},
             headers={"X-RapidAPI-Key": self._api_key, "X-RapidAPI-Host": JSEARCH_HOST},
         )
         jobs: list[dict[str, Any]] = response.json()["data"]["jobs"]
