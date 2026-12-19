@@ -17,6 +17,8 @@ htmlcov/
 # AWS SAM
 .aws-sam/
 
+data/
+
 # Editors and OS
 .vscode/
 .DS_Store
