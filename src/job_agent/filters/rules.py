@@ -43,7 +43,7 @@ ENROLLMENT = re.compile(
     r"\bcurrently\s+enrolled\b"
     r"|\breturning\s+to\s+(school|studies)\b"
     r"|\bmust\s+be\s+(a\s+)?(current\s+|full-time\s+)?student\b"
-    r"|\bpursuing\s+(a|an|your)\s+(\w+\s+){0,3}degree\b"
+    r"|\bpursu(ing|it\s+of)\s+(a|an|your)\s+([\w\u2019']+\s+){0,4}degree\b"
     r"|\b(graduating\s+(in|by|between|before)|expected\s+graduation)\b"
     r"|\bco-?op\s+(student|program|placement|term)\b",
     re.IGNORECASE,

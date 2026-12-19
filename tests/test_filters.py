@@ -125,6 +125,7 @@ def test_max_years_can_change() -> None:
         "Must be currently enrolled in a post-secondary program.",
         "This is a co-op student placement.",
         "For students returning to school in the fall.",
+        "Through pursuit of a Bachelor\u2019s or Master\u2019s degree in computer science.",
     ],
 )
 def test_enrollment_dropped(description: str) -> None:
