@@ -1,8 +1,10 @@
 """Database tables, as SQLAlchemy classes."""
 
 from datetime import datetime
+from decimal import Decimal
 
-from sqlalchemy import DateTime, ForeignKey, String, Text, UniqueConstraint, func
+from sqlalchemy import DateTime, ForeignKey, Numeric, String, Text, UniqueConstraint, func
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -45,3 +47,19 @@ class Listing(Base):
     fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     job: Mapped[Job] = relationship(back_populates="listings")
+
+
+class Score(Base):
+    """The model's fit score for one job."""
+
+    __tablename__ = "scores"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id"), unique=True)
+    score: Mapped[int]
+    summary: Mapped[str] = mapped_column(Text)
+    matched_skills: Mapped[list[str]] = mapped_column(JSONB)
+    missing_skills: Mapped[list[str]] = mapped_column(JSONB)
+    model: Mapped[str] = mapped_column(String(50))
+    cost_usd: Mapped[Decimal] = mapped_column(Numeric(10, 6))
+    scored_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

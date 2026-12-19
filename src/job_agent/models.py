@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, HttpUrl
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 
 
 class JobPosting(BaseModel):
@@ -17,3 +17,12 @@ class JobPosting(BaseModel):
     description: str
     url: HttpUrl
     posted_at: datetime | None
+
+
+class FitScore(BaseModel):
+    """How well a job fits the resume, as judged by the model."""
+
+    score: int = Field(ge=0, le=100)
+    summary: str = Field(max_length=500)
+    matched_skills: list[str]
+    missing_skills: list[str]

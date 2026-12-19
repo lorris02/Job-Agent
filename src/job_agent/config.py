@@ -11,3 +11,4 @@ class Settings(BaseSettings):
     adzuna_app_id: str
     adzuna_app_key: SecretStr
     database_url: SecretStr
+    anthropic_api_key: SecretStr
