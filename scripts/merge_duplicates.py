@@ -32,6 +32,8 @@ def main() -> None:
             session.execute(delete(Score).where(Score.job_id.in_([job.id, keeper.id])))
             for listing in list(job.listings):
                 listing.job = keeper
+                if len(job.description or "") > len(keeper.description or ""):
+                    keeper.description = job.description
             session.delete(job)
             merged += 1
 
