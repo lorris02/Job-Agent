@@ -2,12 +2,12 @@
 
 import argparse
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 from job_agent.config import Settings
 from job_agent.db.engine import make_engine, make_session_factory
 from job_agent.db.store import find_match
-from job_agent.db.tables import Job
+from job_agent.db.tables import Job, Score
 from job_agent.dedup import JobKey, make_key
 
 
@@ -29,6 +29,7 @@ def main() -> None:
                 keepers.append((key, job))
                 continue
             print(f"merge {job.id} into {keeper.id}: {job.company} | {job.title}")
+            session.execute(delete(Score).where(Score.job_id.in_([job.id, keeper.id])))
             for listing in list(job.listings):
                 listing.job = keeper
             session.delete(job)
@@ -37,6 +38,7 @@ def main() -> None:
         if args.apply:
             session.commit()
             print(f"merged {merged} jobs")
+
         else:
             print(f"dry run: would merge {merged} jobs, add --apply to save")
 

@@ -15,6 +15,11 @@ SMALL_WORDS = frozenset({"of", "the", "and"})
 TITLE_DROP_WORDS = frozenset({"remote", "hybrid", "onsite"})
 LEVEL_NUMERALS = {"i": "1", "ii": "2", "iii": "3", "iv": "4"}
 NON_WORD = re.compile(r"[^\w\s]")
+REGION = re.compile(
+    r"\b(canada|united states|usa|ontario|quebec|british columbia|alberta|manitoba|"
+    r"saskatchewan|nova scotia|new brunswick|prince edward island|"
+    r"newfoundland and labrador|on|qc|bc|ab|mb|sk|ns|nb|pe|nl)\b"
+)
 
 
 class JobKey(NamedTuple):
@@ -32,6 +37,13 @@ def normalize(text: str | None) -> str:
     return " ".join(NON_WORD.sub(" ", text.lower()).split())
 
 
+def location_key(location: str | None) -> str:
+    """Normalize a location and drop province and country words."""
+    text = normalize(location)
+    city = " ".join(REGION.sub(" ", text).split())
+    return city or text
+
+
 def make_key(company: str, title: str, location: str | None) -> JobKey:
     """Build a match key, with legal suffixes and work-mode words removed."""
     company_words = [word for word in normalize(company).split() if word not in COMPANY_SUFFIXES]
@@ -40,7 +52,7 @@ def make_key(company: str, title: str, location: str | None) -> JobKey:
         for word in normalize(title).split()
         if word not in TITLE_DROP_WORDS
     ]
-    return JobKey(" ".join(company_words), " ".join(title_words), normalize(location))
+    return JobKey(" ".join(company_words), " ".join(title_words), location_key(location))
 
 
 def companies_match(a: str, b: str) -> bool:

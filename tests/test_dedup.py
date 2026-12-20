@@ -74,7 +74,13 @@ def test_normalize_none_is_empty() -> None:
 def test_make_key_strips_company_suffix() -> None:
     """Drops legal suffixes like Inc. from the company name."""
     key = make_key("Acme, Inc.", "Software Engineer", "Toronto, ON")
-    assert key == JobKey("acme", "software engineer", "toronto on")
+    assert key == JobKey("acme", "software engineer", "toronto")
+
+
+def test_province_and_country_ignored() -> None:
+    a = make_key("Robinhood", "Software Developer, Compute", "Toronto, Ontario")
+    b = make_key("Robinhood", "Software Developer, Compute", "Toronto, Canada")
+    assert a.location == b.location == "toronto"
 
 
 @pytest.mark.parametrize(("a", "b"), MATCHES)
