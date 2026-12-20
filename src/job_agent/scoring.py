@@ -49,6 +49,8 @@ Forward deployed, solutions and sales engineering roles are client-facing
 and should score under 45 for now. IT support and technical support roles
 are a possible fit and should score 45 to 69. General customer service or
 product support without technical troubleshooting should score under 45.
+QA, software testing and SDET roles are a possible fit and should score
+45 to 69.
 matched_skills are skills the posting asks for that the resume shows.
 missing_skills are skills the posting asks for that the resume doesn't show.
 Keep the summary to one or two plain sentences.
